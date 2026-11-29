@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rafael Carvalho · Designer e Marketing Digital</title>
+<meta name="description" content="Design, redes sociais, anúncios e sites para pequenos negócios em Portugal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #1a1a1a;
+    --muted: #a8a8a8;
+    --soft: #6b6b6b;
+    --pill: #ececec;
+    --shadow: 0 18px 40px -12px rgba(0,0,0,.22), 0 4px 10px -4px rgba(0,0,0,.08);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #121212; --ink: #f2f2f2; --muted: #5c5c5c; --soft: #a0a0a0; --pill: #262626; --shadow: 0 18px 40px -12px rgba(0,0,0,.7), 0 4px 10px -4px rgba(0,0,0,.4); }
+  }
+  :root[data-theme="dark"] { --bg: #121212; --ink: #f2f2f2; --muted: #5c5c5c; --soft: #a0a0a0; --pill: #262626; --shadow: 0 18px 40px -12px rgba(0,0,0,.7), 0 4px 10px -4px rgba(0,0,0,.4); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  #destaques { overflow: hidden; }
+  body { font-family: Inter, system-ui, sans-serif; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; transition: background .3s, color .3s; }
+  a { color: inherit; text-decoration: none; }
+  .cond { font-family: Oswald, "Arial Narrow", sans-serif; text-transform: uppercase; font-weight: 700; letter-spacing: -.5px; line-height: .95; }
+  .tiny { font-size: 11px; letter-spacing: 1.6px; text-transform: uppercase; font-weight: 600; }
+
+  /* botões flutuantes */
+  .fab { position: fixed; right: 18px; z-index: 50; width: 46px; height: 46px; border-radius: 50%; background: var(--bg); box-shadow: var(--shadow); display: grid; place-items: center; border: 0; cursor: pointer; color: var(--ink); font-size: 18px; transition: transform .2s; }
+  .fab:hover { transform: scale(1.08); }
+  .fab-top { top: 18px; }
+  .fab-bottom { bottom: 18px; background: #25d366; }
+  .fab-bottom svg { width: 22px; height: 22px; fill: #0b3d1d; }
+
+  /* hero */
+  .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 44px 16px 60px; }
+  .top-info .tiny { color: var(--ink); }
+  .top-info a { display: block; margin-top: 4px; color: var(--muted); }
+  .name { font-size: clamp(44px, 7.5vw, 104px); margin-top: clamp(48px, 9vh, 90px); }
+  .fan { position: relative; width: min(560px, 92vw); height: clamp(170px, 26vw, 250px); margin: clamp(-10px, -1vw, 0px) auto 0; z-index: 2; }
+  .fan .c { position: absolute; top: 50%; left: 50%; width: clamp(110px, 17vw, 165px); aspect-ratio: 1; border-radius: 18px; box-shadow: var(--shadow); display: grid; place-items: center; transition: transform .5s cubic-bezier(.2,.9,.2,1); overflow: hidden; }
+  .fan .c img { width: 100%; height: 100%; object-fit: cover; }
+  .fan .c span { font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; font-size: clamp(14px, 2vw, 20px); color: #111; padding: 10px; line-height: 1; }
+  .fan .c:nth-child(1) { transform: translate(-150%, -38%) rotate(-14deg); }
+  .fan .c:nth-child(2) { transform: translate(-85%, -55%) rotate(-5deg); }
+  .fan .c:nth-child(3) { transform: translate(-18%, -70%) rotate(5deg); }
+  .fan .c:nth-child(4) { transform: translate(48%, -52%) rotate(13deg); }
+  .fan:hover .c:nth-child(1) { transform: translate(-175%, -40%) rotate(-18deg); }
+  .fan:hover .c:nth-child(2) { transform: translate(-95%, -62%) rotate(-7deg); }
+  .fan:hover .c:nth-child(3) { transform: translate(-8%, -78%) rotate(7deg); }
+  .fan:hover .c:nth-child(4) { transform: translate(68%, -54%) rotate(17deg); }
+  .role { font-size: clamp(40px, 7.5vw, 104px); color: var(--muted); margin-top: -0.35em; position: relative; z-index: 1; }
+  .clients { margin-top: 40px; }
+  .clients p { color: var(--muted); margin-top: 6px; }
+
+  /* secções */
+  section { padding: 90px 16px; text-align: center; }
+  h2.cond { font-size: clamp(40px, 6.5vw, 76px); }
+  .sub { color: var(--soft); margin-top: 10px; font-size: 15px; }
+
+  /* carrossel de destaque */
+  .stage { position: relative; height: clamp(360px, 52vw, 520px); margin-top: 50px; perspective: 1400px; }
+  .slide { position: absolute; top: 0; left: 50%; width: clamp(240px, 36vw, 400px); aspect-ratio: 1; border-radius: 22px; box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .6s, filter .6s; cursor: pointer; }
+  .slide img { width: 100%; height: 100%; object-fit: cover; }
+  .slide .ph { font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; color: #111; font-size: clamp(30px, 4.5vw, 54px); line-height: .95; padding: 24px; }
+  .slide .ph small { display: block; font-family: Inter, sans-serif; text-transform: none; font-weight: 500; font-size: 14px; margin-top: 10px; opacity: .7; }
+  .label-pill { display: inline-block; margin-top: 18px; padding: 8px 18px; border-radius: 999px; background: var(--pill); font-family: Oswald, sans-serif; text-transform: uppercase; font-weight: 500; font-size: 14px; letter-spacing: .5px; }
+  .arrows { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+  .arrows button { width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--pill); color: var(--ink); cursor: pointer; font-size: 16px; }
+  .arrows button:hover { background: var(--ink); color: var(--bg); }
+
+  /* grelha */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 5vw, 70px) clamp(20px, 5vw, 70px); max-width: 860px; margin: 60px auto 0; }
+  .tile { position: relative; aspect-ratio: 1; transition: transform .35s cubic-bezier(.2,.9,.2,1); }
+  .tile::before, .tile::after { content: ""; position: absolute; inset: 0; border-radius: 16px; box-shadow: var(--shadow); }
+  .tile::before { background: var(--b2, #ddd); transform: rotate(-5deg) translate(-6px, 4px); }
+  .tile::after { display: none; }
+  .tile .face { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 16px; box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; text-align: center; transition: transform .35s; }
+  .tile .face img { width: 100%; height: 100%; object-fit: cover; }
+  .tile .face span { font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; color: #111; font-size: clamp(14px, 2.2vw, 22px); line-height: 1; padding: 10px; }
+  .tile:hover { transform: translateY(-6px) rotate(-1deg); }
+  .tile:hover .face { transform: rotate(2deg); }
+
+  /* serviços */
+  .services { list-style: none; max-width: 760px; margin: 50px auto 0; }
+  .services li { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--pill); text-align: left; }
+  .services li:first-child { border-top: 1px solid var(--pill); }
+  .services h3 { font-family: Oswald, sans-serif; text-transform: uppercase; font-weight: 700; font-size: clamp(24px, 3.4vw, 36px); line-height: 1; }
+  .services p { color: var(--soft); font-size: 14px; max-width: 360px; text-align: right; }
+  .price-line { margin-top: 34px; color: var(--soft); font-size: 15px; }
+  .price-line b { color: var(--ink); }
+
+  /* sobre e contacto */
+  .about { max-width: 640px; margin: 0 auto; }
+  .avatar { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto 26px; box-shadow: var(--shadow); background: linear-gradient(135deg, #ffd23f, #ff8fb1); display: grid; place-items: center; font-family: Oswald, sans-serif; font-weight: 700; font-size: 40px; color: #111; overflow: hidden; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .about p { color: var(--soft); font-size: 17px; line-height: 1.7; margin-top: 18px; }
+  .contact-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 34px; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 600; font-size: 15px; transition: transform .2s; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-ink { background: var(--ink); color: var(--bg); }
+  .btn-soft { background: var(--pill); }
+
+  footer { padding: 40px 16px 60px; text-align: center; }
+  footer .tiny { color: var(--muted); }
+
+  .fade { opacity: 0; transform: translateY(26px); transition: opacity .8s, transform .8s; }
+  .fade.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .fade { opacity: 1; transform: none; } }
+
+  /* cores dos placeholders */
+  .k1 { background: #d9f99d; } .k2 { background: #fcd34d; } .k3 { background: #93c5fd; } .k4 { background: #fbcfe8; }
+  .k5 { background: #c4b5fd; } .k6 { background: #fdba74; } .k7 { background: #86efac; } .k8 { background: #fca5a5; } .k9 { background: #a5f3fc; }
+
+  .fan .c span { font-size: clamp(11px, 1.5vw, 16px); word-break: break-word; }
+
+  /* manifesto */
+  .manifesto { max-width: 1000px; margin: 0 auto; padding: 120px 16px; text-align: center; }
+  .manifesto p { font-family: Oswald, sans-serif; text-transform: uppercase; font-weight: 700; font-size: clamp(34px, 6vw, 78px); line-height: 1.02; letter-spacing: -.5px; }
+  .manifesto .dim { color: var(--muted); }
+  .swap { display: inline-block; background: #fcd34d; color: #111; padding: 0 .18em; border-radius: .12em; transform: rotate(-2deg); transition: background .4s; }
+  .manifesto .note { font-family: Inter, sans-serif; text-transform: none; font-weight: 500; font-size: 17px; color: var(--soft); margin-top: 28px; letter-spacing: 0; }
+
+  /* casos */
+  .cases { display: grid; gap: 80px; max-width: 1000px; margin: 60px auto 0; text-align: left; }
+  .case { display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; }
+  .case:nth-child(even) .compare { order: 2; }
+  .compare { position: relative; aspect-ratio: 1; border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); user-select: none; touch-action: none; cursor: ew-resize; }
+  .compare .side { position: absolute; inset: 0; display: grid; place-items: center; font-family: Oswald, sans-serif; text-transform: uppercase; font-weight: 700; color: #111; font-size: clamp(24px, 3vw, 36px); }
+  .compare .side img { width: 100%; height: 100%; object-fit: cover; }
+  .compare .before { background: repeating-linear-gradient(45deg, #e5e5e5 0 14px, #d4d4d4 14px 28px); color: #777; }
+  .compare .after { clip-path: inset(0 0 0 50%); }
+  .compare .tag { position: absolute; top: 14px; padding: 5px 12px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; z-index: 3; }
+  .compare .tag.l { left: 14px; } .compare .tag.r { right: 14px; }
+  .compare .bar { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: #fff; z-index: 2; transform: translateX(-50%); }
+  .compare .bar::after { content: "↔"; position: absolute; top: 50%; left: 50%; width: 42px; height: 42px; transform: translate(-50%, -50%); background: #fff; color: #111; border-radius: 50%; display: grid; place-items: center; font-size: 18px; box-shadow: var(--shadow); }
+  .case .kicker { color: var(--soft); }
+  .case h3 { font-family: Oswald, sans-serif; text-transform: uppercase; font-weight: 700; font-size: clamp(30px, 4vw, 46px); line-height: 1; margin: 10px 0 16px; }
+  .case p { color: var(--soft); line-height: 1.7; }
+  .case dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; margin-top: 22px; font-size: 15px; }
+  .case dt { font-weight: 600; }
+  .case dd { color: var(--soft); }
+
+  /* cursor */
+  .cursor { position: fixed; top: 0; left: 0; z-index: 60; pointer-events: none; width: 76px; height: 76px; border-radius: 50%; background: var(--ink); color: var(--bg); display: grid; place-items: center; font-size: 13px; font-weight: 600; transform: translate(-50%, -50%) scale(0); transition: transform .25s cubic-bezier(.2,.9,.2,1); }
+  .cursor.on { transform: translate(-50%, -50%) scale(1); }
+  @media (hover: none) { .cursor { display: none; } }
+
+  /* rodapé grande */
+  .big-foot { padding: 120px 16px 50px; text-align: center; overflow: hidden; }
+  .big-foot a.mail { display: inline-block; font-family: Oswald, sans-serif; text-transform: uppercase; font-weight: 700; font-size: clamp(26px, 6vw, 80px); line-height: 1; border-bottom: 4px solid currentColor; transition: color .2s; word-break: break-all; }
+  .big-foot a.mail:hover { color: #f59e0b; }
+
+  @media (max-width: 760px) {
+    .case { grid-template-columns: 1fr; gap: 26px; }
+    .case:nth-child(even) .compare { order: 0; }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .services li { flex-direction: column; gap: 6px; }
+    .services p { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<button class="fab fab-top" id="theme" aria-label="Mudar tema">◐</button>
+<a class="fab fab-bottom" href="https://wa.me/5542999556019?text=Ol%C3%A1%20Rafael!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1s-.5-.1-.7.1-.8 1-1 1.2-.4.2-.7.1a8.2 8.2 0 0 1-4-3.5c-.3-.5.3-.5.9-1.6.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6a1.1 1.1 0 0 0-.8.4 3.4 3.4 0 0 0-1 2.5 5.9 5.9 0 0 0 1.2 3.1 13.4 13.4 0 0 0 5.2 4.6c1.9.8 2.7.9 3.6.7a3.1 3.1 0 0 0 2-1.4 2.5 2.5 0 0 0 .2-1.4c-.1-.1-.3-.2-.6-.3zM12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm0-21.6A11.8 11.8 0 0 0 1.8 17.9L.1 24l6.3-1.7A11.8 11.8 0 1 0 12 .2z"/></svg>
+</a>
+
+<header class="hero">
+  <div class="top-info">
+    <div class="tiny">Marketing digital · Portugal</div>
+    <a class="tiny" href="mailto:rafeelscar.23@gmail.com">rafeelscar.23@gmail.com</a>
+  </div>
+
+  <h1 class="cond name">Rafael Carvalho</h1>
+
+  <!-- Troque os <span> por <img src="img/....jpg" alt="..."> quando tiver os trabalhos -->
+  <div class="fan" aria-hidden="true">
+    <div class="c k1"><span>Ginásio</span></div>
+    <div class="c k2"><span>Restaurante</span></div>
+    <div class="c k3"><span>Clínica</span></div>
+    <div class="c k4"><span>Barbearia</span></div>
+  </div>
+
+  <div class="cond role">Design, vídeo,<br>social media &amp; ads</div>
+
+  <div class="clients">
+    <div class="tiny">Para negócios como</div>
+    <p class="tiny">Restaurantes, ginásios, clínicas, lojas, imobiliárias e oficinas</p>
+  </div>
+</header>
+
+<div class="manifesto fade">
+  <p><span class="dim">Não faço só posts bonitos.</span> Faço o seu negócio ganhar mais <span class="swap" id="swap">reservas</span>.</p>
+  <p class="note">Criatividade para chamar a atenção, dados para saber o que funciona. As duas coisas juntas é que trazem clientes.</p>
+</div>
+
+<section id="destaques">
+  <h2 class="cond fade">Trabalhos em destaque</h2>
+  <p class="sub fade">Alguns projetos recentes</p>
+  <div class="stage" id="stage">
+    <!-- Cada slide: troque o <div class="ph"> por <img src="img/....jpg" alt="..."> -->
+    <div class="slide k2" data-label="Restaurante · Redes sociais"><div class="ph">Restaurante<small>Publicações e menu</small></div></div>
+    <div class="slide k5" data-label="Barbearia · Design"><div class="ph">Barbearia<small>Feed e stories</small></div></div>
+    <div class="slide k7" data-label="Ginásio · Anúncios"><div class="ph">Ginásio<small>Campanha de inscrições</small></div></div>
+    <div class="slide k3" data-label="Clínica dentária · Redes sociais"><div class="ph">Clínica<small>Publicações informativas</small></div></div>
+    <div class="slide k8" data-label="Loja de roupa · Design"><div class="ph">Loja<small>Coleção e promoções</small></div></div>
+    <div class="slide k6" data-label="Imobiliária · Anúncios"><div class="ph">Imobiliária<small>Anúncios de imóveis</small></div></div>
+  </div>
+  <span class="label-pill" id="stage-label">Restaurante · Redes sociais</span>
+  <div class="arrows"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Seguinte">→</button></div>
+</section>
+
+<section id="casos">
+  <h2 class="cond fade">Antes e depois</h2>
+  <p class="sub fade">Arraste a barra para comparar</p>
+  <div class="cases">
+    <!-- Em cada caso: troque o texto "Antes"/"Depois" por <img src="img/....jpg" alt="...">.
+         Em "Resultado", escreva só números reais (ex.: "+40% de mensagens em 2 meses"). Se ainda não tiver, apague a linha. -->
+    <article class="case fade">
+      <div class="compare"><div class="side before">Antes</div><div class="side after k2">Depois</div><span class="tag l">Antes</span><span class="tag r">Depois</span><div class="bar"></div></div>
+      <div>
+        <div class="tiny kicker">Restauração · Projeto conceptual</div>
+        <h3>De perfil parado a perfil com fome</h3>
+        <p>Proposta para um restaurante com publicações soltas e sem identidade: uma linha visual própria, um calendário com pratos, bastidores e promoções, e anúncios locais para encher o fim de semana.</p>
+        <dl><dt>Objetivo</dt><dd>Mais reservas ao fim de semana</dd><dt>O que fiz</dt><dd>Identidade, feed, stories e Meta Ads</dd></dl>
+      </div>
+    </article>
+    <article class="case fade">
+      <div class="compare"><div class="side before">Antes</div><div class="side after k7">Depois</div><span class="tag l">Antes</span><span class="tag r">Depois</span><div class="bar"></div></div>
+      <div>
+        <div class="tiny kicker">Fitness · Projeto conceptual</div>
+        <h3>Campanha de inscrições</h3>
+        <p>Proposta para um ginásio que depende só do passa-palavra: campanha com aula experimental grátis, criativos com pessoas reais a treinar e contacto direto para o WhatsApp.</p>
+        <dl><dt>Objetivo</dt><dd>Novas inscrições em janeiro</dd><dt>O que fiz</dt><dd>Criativos, campanha e página de inscrição</dd></dl>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="mais">
+  <h2 class="cond fade">Mais trabalhos</h2>
+  <p class="sub fade">Role com calma, há mais para ver</p>
+  <div class="grid">
+    <a class="tile fade" style="--b2:#fde68a" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k1"><span>Posts</span></div></a>
+    <a class="tile fade" style="--b2:#c4b5fd" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k4"><span>Stories</span></div></a>
+    <a class="tile fade" style="--b2:#86efac" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k9"><span>Menu</span></div></a>
+    <a class="tile fade" style="--b2:#fca5a5" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k2"><span>Cartaz</span></div></a>
+    <a class="tile fade" style="--b2:#93c5fd" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k5"><span>Identidade</span></div></a>
+    <a class="tile fade" style="--b2:#fdba74" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k7"><span>Anúncio</span></div></a>
+    <a class="tile fade" style="--b2:#a5f3fc" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k6"><span>Flyer</span></div></a>
+    <a class="tile fade" style="--b2:#fbcfe8" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k3"><span>Site</span></div></a>
+    <a class="tile fade" style="--b2:#d9f99d" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k8"><span>Campanha</span></div></a>
+  </div>
+  <div class="contact-btns fade"><a class="btn btn-soft" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener">Ver tudo no Behance →</a></div>
+</section>
+
+<section id="servicos">
+  <h2 class="cond fade">O que faço</h2>
+  <ul class="services">
+    <li class="fade"><h3>Redes sociais</h3><p>Publicações, stories e legendas para Instagram e Facebook, com calendário mensal.</p></li>
+    <li class="fade"><h3>Anúncios pagos</h3><p>Campanhas no Meta (Facebook e Instagram), Google e ChatGPT para trazer mensagens, reservas e visitas.</p></li>
+    <li class="fade"><h3>Edição de vídeo</h3><p>Reels, vídeos curtos e anúncios em vídeo, com legendas e ritmo pensado para as redes.</p></li>
+    <li class="fade"><h3>Design gráfico</h3><p>Posts, cartazes, menus, flyers e identidade visual.</p></li>
+    <li class="fade"><h3>Sites</h3><p>Sites e landing pages rápidos e adaptados ao telemóvel.</p></li>
+  </ul>
+  <p class="price-line fade">Redes sociais <b>desde 250 €/mês</b> · Anúncios <b>desde 200 €/mês</b> · Sites <b>desde 350 €</b></p>
+</section>
+
+<section id="contacto">
+  <div class="about fade">
+    <!-- Troque "RC" por <img src="img/rafael.jpg" alt="Rafael Carvalho"> -->
+    <div class="avatar">RC</div>
+    <h2 class="cond">Vamos falar?</h2>
+    <p>Sou o Rafael, designer e profissional de marketing há mais de 6 anos. Comecei pela programação, por isso trato tanto do visual como da parte técnica, dos anúncios ao site. Trabalho 100% online, para negócios de qualquer zona de Portugal.</p>
+    <div class="contact-btns">
+      <a class="btn btn-ink" href="https://wa.me/5542999556019?text=Ol%C3%A1%20Rafael!%20Gostaria%20de%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp</a>
+      <a class="btn btn-soft" href="mailto:rafeelscar.23@gmail.com?subject=Pedido%20de%20or%C3%A7amento">Enviar e-mail</a>
+    </div>
+  </div>
+</section>
+
+<div class="big-foot">
+  <div class="tiny" style="color: var(--soft); margin-bottom: 18px;">Tem um projeto em mente?</div>
+  <a class="mail" href="mailto:rafeelscar.23@gmail.com?subject=Pedido%20de%20or%C3%A7amento">rafeelscar.23@gmail.com</a>
+</div>
+
+<footer><div class="tiny">© 2026 Rafael Carvalho · <a href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener">Behance</a></div></footer>
+
+<div class="cursor" id="cursor">Ver</div>
+
+<script>
+  // tema
+  const root = document.documentElement;
+  try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+  document.getElementById('theme').addEventListener('click', () => {
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+
+  // aparecer ao rolar
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  // carrossel em leque
+  const slides = [...document.querySelectorAll('#stage .slide')];
+  const label = document.getElementById('stage-label');
+  let cur = 0;
+  function layout() {
+    const n = slides.length;
+    slides.forEach((s, i) => {
+      let d = i - cur; if (d > n / 2) d -= n; if (d < -n / 2) d += n;
+      const abs = Math.abs(d);
+      const x = d * 62, rot = d * 9, sc = 1 - abs * 0.14;
+      s.style.transform = `translateX(calc(-50% + ${x}%)) rotate(${rot}deg) scale(${sc})`;
+      s.style.zIndex = 10 - abs;
+      s.style.opacity = abs > 2 ? 0 : 1;
+      s.style.filter = abs ? 'saturate(.85)' : 'none';
+      s.onclick = () => { cur = i; layout(); };
+    });
+    label.textContent = slides[cur].dataset.label;
+  }
+  document.getElementById('prev').onclick = () => { cur = (cur - 1 + slides.length) % slides.length; layout(); };
+  document.getElementById('next').onclick = () => { cur = (cur + 1) % slides.length; layout(); };
+  let sx = null; const st = document.getElementById('stage');
+  st.addEventListener('touchstart', e => sx = e.touches[0].clientX, { passive: true });
+  st.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) (dx < 0 ? document.getElementById('next') : document.getElementById('prev')).click(); sx = null; });
+  layout();
+
+  // palavra que muda no manifesto
+  const words = [['reservas', '#fcd34d'], ['marcações', '#93c5fd'], ['visitas', '#86efac'], ['mensagens', '#fbcfe8'], ['clientes', '#fdba74']];
+  let wi = 0; const sw = document.getElementById('swap');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { wi = (wi + 1) % words.length; sw.textContent = words[wi][0]; sw.style.background = words[wi][1]; }, 1800);
+
+  // antes / depois
+  document.querySelectorAll('.compare').forEach(box => {
+    const after = box.querySelector('.after'), bar = box.querySelector('.bar');
+    const set = x => { const r = box.getBoundingClientRect(); const p = Math.min(100, Math.max(0, (x - r.left) / r.width * 100)); after.style.clipPath = `inset(0 0 0 ${p}%)`; bar.style.left = p + '%'; };
+    let drag = false;
+    box.addEventListener('pointerdown', e => { drag = true; box.setPointerCapture(e.pointerId); set(e.clientX); });
+    box.addEventListener('pointermove', e => { if (drag) set(e.clientX); });
+    box.addEventListener('pointerup', () => drag = false);
+  });
+
+  // cartões do topo seguem o rato
+  const fan = document.querySelector('.fan');
+  window.addEventListener('mousemove', e => {
+    const dx = (e.clientX / innerWidth - .5) * 18, dy = (e.clientY / innerHeight - .5) * 12;
+    fan.style.translate = `${dx}px ${dy}px`;
+  });
+
+  // cursor "Ver" nos trabalhos
+  const cur2 = document.getElementById('cursor');
+  window.addEventListener('mousemove', e => { cur2.style.left = e.clientX + 'px'; cur2.style.top = e.clientY + 'px'; });
+  document.querySelectorAll('.tile, .slide').forEach(el => {
+    el.addEventListener('mouseenter', () => cur2.classList.add('on'));
+    el.addEventListener('mouseleave', () => cur2.classList.remove('on'));
+  });
+</script>
+</body>
+</html>
