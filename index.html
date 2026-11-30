@@ -87,6 +87,16 @@
   .tile .face { position: relative; z-index: 1; width: 100%; height: 100%; border-radius: 16px; box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; text-align: center; transition: transform .35s; }
   .tile .face img { width: 100%; height: 100%; object-fit: cover; }
   .tile .face span { font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; color: #111; font-size: clamp(14px, 2.2vw, 22px); line-height: 1; padding: 10px; }
+  /* cards com trabalho: mostra o nome e revela a capa ao passar o rato */
+  .tile .face.reveal img { position: absolute; inset: 0; opacity: 0; transform: scale(1.08); transition: opacity .35s, transform .5s cubic-bezier(.2,.9,.2,1); }
+  .tile:hover .face.reveal img, .tile:focus-visible .face.reveal img { opacity: 1; transform: scale(1); }
+  .tile .face.reveal::after { content: "Ver projeto ↗"; position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-family: Inter, sans-serif; font-size: 12px; font-weight: 600; color: #111; opacity: .6; white-space: nowrap; transition: opacity .3s; }
+  .tile:hover .face.reveal::after { opacity: 0; }
+  @media (hover: none) {
+    .tile .face.reveal img { opacity: 1; transform: none; }
+    .tile .face.reveal span { position: absolute; left: 10px; bottom: 10px; z-index: 1; background: #fff; border-radius: 999px; padding: 6px 12px; font-size: 13px; }
+    .tile .face.reveal::after { display: none; }
+  }
   .tile:hover { transform: translateY(-6px) rotate(-1deg); }
   .tile:hover .face { transform: rotate(2deg); }
 
@@ -267,9 +277,9 @@
   <h2 class="cond fade">Mais trabalhos</h2>
   <p class="sub fade">Role com calma, há mais para ver</p>
   <div class="grid">
-    <a class="tile fade" style="--b2:#fca5a5" href="https://www.behance.net/gallery/201913929/Social-Media-(SISCHEF)" target="_blank" rel="noopener"><div class="face"><img src="img/posts.jpg" alt="Social media para a SISCHEF" loading="lazy"></div></a>
-    <a class="tile fade" style="--b2:#93c5fd" href="https://www.behance.net/gallery/198368049/Otica-Atual-Identidade-Visual" target="_blank" rel="noopener"><div class="face"><img src="img/identidade.jpg" alt="Identidade visual da Ótica Atual" loading="lazy"></div></a>
-    <a class="tile fade" style="--b2:#fbcfe8" href="https://www.behance.net/gallery/201914823/Folder-Institucional-SISCHEF" target="_blank" rel="noopener"><div class="face"><img src="img/flyer.jpg" alt="Folder institucional da SISCHEF" loading="lazy"></div></a>
+    <a class="tile fade" style="--b2:#fca5a5" href="https://www.behance.net/gallery/201913929/Social-Media-(SISCHEF)" target="_blank" rel="noopener"><div class="face k8 reveal"><span>Posts</span><img src="img/posts.jpg" alt="Social media para a SISCHEF" loading="lazy"></div></a>
+    <a class="tile fade" style="--b2:#93c5fd" href="https://www.behance.net/gallery/198368049/Otica-Atual-Identidade-Visual" target="_blank" rel="noopener"><div class="face k5 reveal"><span>Identidade</span><img src="img/identidade.jpg" alt="Identidade visual da Ótica Atual" loading="lazy"></div></a>
+    <a class="tile fade" style="--b2:#fbcfe8" href="https://www.behance.net/gallery/201914823/Folder-Institucional-SISCHEF" target="_blank" rel="noopener"><div class="face k4 reveal"><span>Flyer</span><img src="img/flyer.jpg" alt="Folder institucional da SISCHEF" loading="lazy"></div></a>
     <a class="tile fade" style="--b2:#c4b5fd" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k4"><span>Stories</span></div></a>
     <a class="tile fade" style="--b2:#86efac" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k9"><span>Menu</span></div></a>
     <a class="tile fade" style="--b2:#fde68a" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k2"><span>Cartaz</span></div></a>
