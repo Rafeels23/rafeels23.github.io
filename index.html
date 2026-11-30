@@ -79,7 +79,7 @@
   .arrows button:hover { background: var(--ink); color: var(--bg); }
 
   /* grelha */
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 5vw, 70px) clamp(20px, 5vw, 70px); max-width: 860px; margin: 60px auto 0; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px) clamp(20px, 4vw, 48px); max-width: 1000px; margin: 60px auto 0; }
   .tile { position: relative; aspect-ratio: 1; transition: transform .35s cubic-bezier(.2,.9,.2,1); }
   .tile::before, .tile::after { content: ""; position: absolute; inset: 0; border-radius: 16px; box-shadow: var(--shadow); }
   .tile::before { background: var(--b2, #ddd); transform: rotate(-5deg) translate(-6px, 4px); }
@@ -164,8 +164,21 @@
     .case { grid-template-columns: 1fr; gap: 26px; }
     .case:nth-child(even) .compare { order: 0; }
   }
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px; }
+  }
   @media (max-width: 640px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { min-height: auto; padding: 32px 16px 20px; }
+    .name { margin-top: 56px; }
+    .manifesto { padding: 70px 16px 40px; }
+    .manifesto .note { font-size: 15px; margin-top: 20px; }
+    section { padding: 60px 16px; }
+    .stage { margin-top: 32px; }
+    .cases { gap: 56px; margin-top: 36px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; margin-top: 36px; }
+    .big-foot { padding: 70px 16px 40px; }
+    .price-line span { display: block; margin: 2px 0; }
+    .price-line i { display: none; }
     .services li { flex-direction: column; gap: 6px; }
     .services p { text-align: left; }
   }
@@ -254,15 +267,14 @@
   <h2 class="cond fade">Mais trabalhos</h2>
   <p class="sub fade">Role com calma, há mais para ver</p>
   <div class="grid">
-    <a class="tile fade" style="--b2:#fde68a" href="https://www.behance.net/gallery/201913929/Social-Media-(SISCHEF)" target="_blank" rel="noopener"><div class="face k1"><span>Posts</span></div></a>
+    <a class="tile fade" style="--b2:#fca5a5" href="https://www.behance.net/gallery/201913929/Social-Media-(SISCHEF)" target="_blank" rel="noopener"><div class="face"><img src="img/posts.jpg" alt="Social media para a SISCHEF" loading="lazy"></div></a>
+    <a class="tile fade" style="--b2:#93c5fd" href="https://www.behance.net/gallery/198368049/Otica-Atual-Identidade-Visual" target="_blank" rel="noopener"><div class="face"><img src="img/identidade.jpg" alt="Identidade visual da Ótica Atual" loading="lazy"></div></a>
+    <a class="tile fade" style="--b2:#fbcfe8" href="https://www.behance.net/gallery/201914823/Folder-Institucional-SISCHEF" target="_blank" rel="noopener"><div class="face"><img src="img/flyer.jpg" alt="Folder institucional da SISCHEF" loading="lazy"></div></a>
     <a class="tile fade" style="--b2:#c4b5fd" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k4"><span>Stories</span></div></a>
     <a class="tile fade" style="--b2:#86efac" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k9"><span>Menu</span></div></a>
-    <a class="tile fade" style="--b2:#fca5a5" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k2"><span>Cartaz</span></div></a>
-    <a class="tile fade" style="--b2:#93c5fd" href="https://www.behance.net/gallery/198368049/Otica-Atual-Identidade-Visual" target="_blank" rel="noopener"><div class="face k5"><span>Identidade</span></div></a>
+    <a class="tile fade" style="--b2:#fde68a" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k2"><span>Cartaz</span></div></a>
     <a class="tile fade" style="--b2:#fdba74" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k7"><span>Anúncio</span></div></a>
-    <a class="tile fade" style="--b2:#a5f3fc" href="https://www.behance.net/gallery/201914823/Folder-Institucional-SISCHEF" target="_blank" rel="noopener"><div class="face k6"><span>Flyer</span></div></a>
-    <a class="tile fade" style="--b2:#fbcfe8" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k3"><span>Site</span></div></a>
-    <a class="tile fade" style="--b2:#d9f99d" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k8"><span>Campanha</span></div></a>
+    <a class="tile fade" style="--b2:#a5f3fc" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener"><div class="face k3"><span>Site</span></div></a>
   </div>
   <div class="contact-btns fade"><a class="btn btn-soft" href="https://www.behance.net/rafaelcar23" target="_blank" rel="noopener">Ver tudo no Behance →</a></div>
 </section>
@@ -276,7 +288,7 @@
     <li class="fade"><h3>Design gráfico</h3><p>Posts, cartazes, menus, flyers e identidade visual.</p></li>
     <li class="fade"><h3>Sites</h3><p>Sites e landing pages rápidos e adaptados ao telemóvel.</p></li>
   </ul>
-  <p class="price-line fade">Redes sociais <b>desde 250 €/mês</b> · Anúncios <b>desde 200 €/mês</b> · Sites <b>desde 350 €</b></p>
+  <p class="price-line fade"><span>Redes sociais <b>desde 250 €/mês</b></span><i> · </i><span>Anúncios <b>desde 200 €/mês</b></span><i> · </i><span>Sites <b>desde 350 €</b></span></p>
 </section>
 
 <section id="contacto">
