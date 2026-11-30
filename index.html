@@ -64,8 +64,8 @@
   .sub { color: var(--soft); margin-top: 10px; font-size: 15px; }
 
   /* carrossel de destaque */
-  .stage { position: relative; height: clamp(360px, 52vw, 520px); margin-top: 50px; perspective: 1400px; }
-  .slide { position: absolute; top: 0; left: 50%; width: clamp(240px, 36vw, 400px); aspect-ratio: 1; border-radius: 22px; box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .6s, filter .6s; cursor: pointer; }
+  .stage { position: relative; height: clamp(330px, 50vw, 520px); margin-top: 50px; perspective: 1400px; }
+  .slide { position: absolute; top: 0; left: 50%; width: clamp(240px, 36vw, 400px); aspect-ratio: 4 / 5; border-radius: 22px; box-shadow: var(--shadow); display: grid; place-items: center; overflow: hidden; transition: transform .6s cubic-bezier(.2,.9,.2,1), opacity .6s, filter .6s; cursor: pointer; }
   .slide img { width: 100%; height: 100%; object-fit: cover; }
   .slide .ph { font-family: Oswald, sans-serif; font-weight: 700; text-transform: uppercase; color: #111; font-size: clamp(30px, 4.5vw, 54px); line-height: .95; padding: 24px; }
   .slide .ph small { display: block; font-family: Inter, sans-serif; text-transform: none; font-weight: 500; font-size: 14px; margin-top: 10px; opacity: .7; }
@@ -213,7 +213,7 @@
     <div class="slide k7" data-label="Ginásio · Anúncios"><div class="ph">Ginásio<small>Campanha de inscrições</small></div></div>
     <div class="slide k3" data-label="Clínica dentária · Redes sociais"><div class="ph">Clínica<small>Publicações informativas</small></div></div>
     <div class="slide k8" data-label="Loja de roupa · Design"><div class="ph">Loja<small>Coleção e promoções</small></div></div>
-    <div class="slide k6" data-label="Imobiliária · Anúncios"><div class="ph">Imobiliária<small>Anúncios de imóveis</small></div></div>
+    <div class="slide k6" data-label="Imobiliária · Anúncios"><img src="img/imobiliaria.jpg" alt="Anúncio para imobiliária: Uma boa escolha começa com uma boa oportunidade" loading="lazy"></div>
   </div>
   <span class="label-pill" id="stage-label">Restaurante · Redes sociais</span>
   <div class="arrows"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Seguinte">→</button></div>
