@@ -133,6 +133,11 @@
 
   .fan .c span { font-size: clamp(11px, 1.5vw, 16px); word-break: break-word; }
 
+  /* cards com imagem: sem cor de fundo, para não aparecer um filete colorido nos cantos */
+  .fan .c:has(img), .slide:has(img) { background: transparent; }
+  .tile:hover .face.reveal, .tile:focus-visible .face.reveal { background: transparent; transition: transform .35s, background 0s .35s; }
+  @media (hover: none) { .tile .face.reveal { background: transparent; } }
+
   /* manifesto */
   .manifesto { max-width: 1000px; margin: 0 auto; padding: 120px 16px; text-align: center; }
   .manifesto p { font-family: Oswald, sans-serif; text-transform: uppercase; font-weight: 700; font-size: clamp(34px, 6vw, 78px); line-height: 1.02; letter-spacing: -.5px; }
